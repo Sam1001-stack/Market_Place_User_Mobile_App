@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Vendora Screenshot Gallery</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #12151A; color: #F7F8FA; margin: 0; padding: 24px; }
+  h1 { margin: 0 0 8px; }
+  .sub { color: #9AA3B0; margin-bottom: 24px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tabs button { background: #323842; color: #fff; border: 0; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+  .tabs button.on { background: #0D3B2E; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  figure { margin: 0; background: #1F242C; border-radius: 16px; padding: 12px; }
+  img { width: 100%; height: auto; border-radius: 12px; background: #EEF0F3; }
+  figcaption { margin-top: 10px; font-size: 12px; color: #C8CDD5; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>Vendora — Screenshot Demo</h1>
+  <p class="sub">48 framed screens · Android & iOS</p>
+  <div class="tabs">
+    <button class="on" data-p="android">Android</button>
+    <button data-p="ios">iOS</button>
+  </div>
+  <div class="grid" id="grid"></div>
+<script>
+const screens = [
+  '01-splash','02-login','03-register','04-otp','05-forgot-password','06-home',
+  '07-categories','08-search','09-product-list','10-product-details','11-vendor-store',
+  '12-wishlist','13-cart','14-checkout','15-payment','16-order-confirmation',
+  '17-order-history','18-order-details','19-tracking','20-profile','21-addresses',
+  '22-wallet','23-notifications','24-settings'
+];
+let platform = 'android';
+const grid = document.getElementById('grid');
+function render() {
+  grid.innerHTML = screens.map(id => `
+    <figure>
+      <a href="screenshots/${platform}/${id}.png" target="_blank">
+        <img src="screenshots/${platform}/${id}.png" alt="${id}" loading="lazy" />
+      </a>
+      <figcaption>${id}</figcaption>
+    </figure>`).join('');
+}
+document.querySelectorAll('.tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    platform = btn.dataset.p;
+    render();
+  };
+});
+render();
+</script>
+</body>
+</html>

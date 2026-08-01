@@ -1,0 +1,13 @@
+{
+  "name": "vendora-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vendora screenshot demo pack (does not modify app source)",
+  "scripts": {
+    "capture": "node scripts/capture-gallery.cjs",
+    "postinstall": "npx playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "^1.54.2"
+  }
+}

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vendora Demo Screens</title>
+<style>
+  :root {
+    --brand: #0D3B2E;
+    --brand-soft: #E8F5F0;
+    --accent: #FF6B1A;
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --text: #12151A;
+    --muted: #6B7585;
+    --border: #E2E5EA;
+    --success: #159F5C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1a1d23;
+    color: var(--text);
+    padding: 24px;
+  }
+  h1 { color: #fff; margin-bottom: 8px; font-size: 22px; }
+  .sub { color: #9aa3b0; margin-bottom: 24px; font-size: 14px; }
+  .controls { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .controls button {
+    background: var(--brand); color: #fff; border: 0; padding: 10px 16px;
+    border-radius: 10px; cursor: pointer; font-weight: 600;
+  }
+  .controls button.secondary { background: #323842; }
+  .controls select {
+    background: #323842; color: #fff; border: 0; padding: 10px 14px; border-radius: 10px;
+  }
+  .stage {
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 90vh; padding: 20px;
+  }
+  .phone {
+    width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    position: relative; background: var(--bg);
+    box-shadow: 0 40px 80px rgba(0,0,0,.45);
+    border: 10px solid #111;
+  }
+  .phone.ios { border-color: #0a0a0a; }
+  .phone.android { border-radius: 28px; border-width: 8px; }
+  .notch {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 28px; background: #000; border-radius: 20px; z-index: 20;
+  }
+  .phone.android .notch { display: none; }
+  .status {
+    height: 44px; padding: 12px 20px 0; display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 600; position: relative; z-index: 5;
+  }
+  .phone.android .status { height: 32px; padding-top: 8px; }
+  .screen { height: calc(100% - 44px - 72px); overflow: hidden; position: relative; }
+  .phone.android .screen { height: calc(100% - 32px - 64px); }
+  .tabbar {
+    height: 72px; background: #fff; border-top: 1px solid var(--border);
+    display: flex; padding-bottom: 16px;
+  }
+  .phone.android .tabbar { height: 64px; padding-bottom: 8px; }
+  .tab {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; font-size: 10px; color: var(--muted);
+  }
+  .tab.active { color: var(--brand); font-weight: 600; }
+  .tab .ico { font-size: 18px; }
+
+  /* shared UI bits */
+  .pad { padding: 16px 20px; }
+  .brand-mark {
+    width: 64px; height: 64px; border-radius: 32px; background: rgba(255,255,255,.15);
+    display: grid; place-items: center; margin: 0 auto 16px; font-size: 28px;
+  }
+  .btn {
+    background: var(--brand); color: #fff; border: 0; border-radius: 10px;
+    height: 48px; width: 100%; font-weight: 700; font-size: 15px; margin-top: 12px;
+  }
+  .btn.outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+  .btn.accent { background: var(--accent); }
+  .field {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    height: 48px; padding: 0 14px; display: flex; align-items: center; color: var(--muted);
+    margin-top: 10px; font-size: 14px;
+  }
+  .title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+  .h2 { font-size: 20px; font-weight: 700; }
+  .h3 { font-size: 16px; font-weight: 700; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .between { display: flex; justify-content: space-between; align-items: center; }
+  .chip {
+    background: #fff; border: 1px solid var(--border); border-radius: 20px;
+    padding: 8px 12px; font-size: 12px; white-space: nowrap;
+  }
+  .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(18,21,26,.06);
+  }
+  .badge {
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .img {
+    background: linear-gradient(135deg, #c5e8db, #9ad6c0);
+    display: grid; place-items: center; color: var(--brand); font-weight: 700;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .scroll { height: 100%; overflow: hidden; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
+  .price { color: var(--brand); font-weight: 800; }
+  .old { color: #9aa3b0; text-decoration: line-through; font-size: 12px; margin-left: 6px; }
+  .searchbar {
+    background: #fff; border-radius: 12px; height: 44px; display: flex; align-items: center;
+    padding: 0 14px; gap: 8px; color: var(--muted); box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .banner {
+    height: 150px; border-radius: 18px; overflow: hidden; position: relative;
+    background: linear-gradient(135deg, #0D3B2E, #2F9A72);
+    color: #fff; padding: 20px;
+  }
+  .banner .cta {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+    background: rgba(255,255,255,.18); padding: 6px 10px; border-radius: 8px; font-size: 12px;
+  }
+  .cat {
+    width: 72px; text-align: center; font-size: 11px; font-weight: 600;
+  }
+  .cat .bubble {
+    width: 56px; height: 56px; border-radius: 18px; background: #fff;
+    margin: 0 auto 6px; display: grid; place-items: center; font-size: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .product-card .thumb { height: 120px; }
+  .product-card .meta { padding: 10px; }
+  .vendor {
+    width: 88px; text-align: center; font-size: 11px;
+  }
+  .vendor .logo {
+    width: 64px; height: 64px; border-radius: 32px; margin: 0 auto 6px;
+    background: linear-gradient(135deg, #ffe4d1, #ffc9a3); display: grid; place-items: center;
+    font-weight: 800; color: #7C2F0E;
+  }
+  .timeline-item { display: flex; gap: 12px; margin-bottom: 16px; }
+  .dot {
+    width: 14px; height: 14px; border-radius: 7px; background: var(--success);
+    margin-top: 3px; flex-shrink: 0; box-shadow: 0 0 0 4px #E6F7EF;
+  }
+  .dot.off { background: var(--border); box-shadow: none; }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px; padding: 14px 0;
+    border-bottom: 1px solid var(--border); font-weight: 600; font-size: 14px;
+  }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 32px;
+    background: linear-gradient(135deg, #5FBA97, #0D3B2E); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 22px;
+  }
+  .wallet-card {
+    background: linear-gradient(135deg, #0D3B2E, #0B6345); color: #fff;
+    border-radius: 18px; padding: 20px;
+  }
+  .status-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #E6F7EF; color: var(--success);
+  }
+  .hidden { display: none !important; }
+  .splash {
+    background: linear-gradient(145deg, #082820, #0D3B2E, #0B6345);
+    color: #fff; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+  }
+  .auth-hero { padding: 40px 24px 20px; }
+  .qty {
+    display: flex; align-items: center; gap: 10px; background: var(--bg);
+    border-radius: 8px; padding: 4px 8px; font-weight: 700;
+  }
+  .success-circle {
+    width: 88px; height: 88px; border-radius: 44px; background: #E6F7EF;
+    display: grid; place-items: center; font-size: 40px; margin: 40px auto 16px; color: var(--success);
+  }
+</style>
+</head>
+<body>
+  <h1>Vendora — Demo Screenshot Stage</h1>
+  <p class="sub">Capture tool stage. Switch platform + screen, then screenshot the phone frame.</p>
+  <div class="controls">
+    <select id="platform">
+      <option value="android">Android</option>
+      <option value="ios">iOS</option>
+    </select>
+    <select id="screenSelect"></select>
+    <button id="prev">Prev</button>
+    <button id="next">Next</button>
+    <button class="secondary" id="listBtn">List all IDs</button>
+  </div>
+  <div class="stage">
+    <div class="phone android" id="phone">
+      <div class="notch"></div>
+      <div class="status"><span>9:41</span><span>▮▮▮ 🔋</span></div>
+      <div class="screen" id="screenRoot"></div>
+      <div class="tabbar" id="tabbar">
+        <div class="tab active" data-tab="home"><div class="ico">⌂</div>Home</div>
+        <div class="tab" data-tab="categories"><div class="ico">▦</div>Categories</div>
+        <div class="tab" data-tab="cart"><div class="ico">🛒</div>Cart</div>
+        <div class="tab" data-tab="orders"><div class="ico">▣</div>Orders</div>
+        <div class="tab" data-tab="account"><div class="ico">☺</div>Account</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const SCREENS = [
+  { id: '01-splash', title: 'Splash', tabs: false, render: splash },
+  { id: '02-login', title: 'Login', tabs: false, render: login },
+  { id: '03-register', title: 'Register', tabs: false, render: register },
+  { id: '04-otp', title: 'OTP Verification', tabs: false, render: otp },
+  { id: '05-forgot-password', title: 'Forgot Password', tabs: false, render: forgot },
+  { id: '06-home', title: 'Home', tabs: true, tab: 'home', render: home },
+  { id: '07-categories', title: 'Categories', tabs: true, tab: 'categories', render: categories },
+  { id: '08-search', title: 'Search', tabs: true, tab: 'home', render: search },
+  { id: '09-product-list', title: 'Product Listing', tabs: true, tab: 'home', render: productList },
+  { id: '10-product-details', title: 'Product Details', tabs: false, render: productDetails },
+  { id: '11-vendor-store', title: 'Vendor Store', tabs: false, render: vendorStore },
+  { id: '12-wishlist', title: 'Wishlist', tabs: true, tab: 'account', render: wishlist },
+  { id: '13-cart', title: 'Cart', tabs: true, tab: 'cart', render: cart },
+  { id: '14-checkout', title: 'Checkout', tabs: false, render: checkout },
+  { id: '15-payment', title: 'Payment', tabs: false, render: payment },
+  { id: '16-order-confirmation', title: 'Order Confirmation', tabs: false, render: confirmation },
+  { id: '17-order-history', title: 'Order History', tabs: true, tab: 'orders', render: orders },
+  { id: '18-order-details', title: 'Order Details', tabs: false, render: orderDetails },
+  { id: '19-tracking', title: 'Tracking', tabs: false, render: tracking },
+  { id: '20-profile', title: 'Profile', tabs: true, tab: 'account', render: profile },
+  { id: '21-addresses', title: 'Addresses', tabs: false, render: addresses },
+  { id: '22-wallet', title: 'Wallet', tabs: false, render: wallet },
+  { id: '23-notifications', title: 'Notifications', tabs: false, render: notifications },
+  { id: '24-settings', title: 'Settings', tabs: false, render: settings },
+];
+
+let index = 0;
+const root = document.getElementById('screenRoot');
+const phone = document.getElementById('phone');
+const tabbar = document.getElementById('tabbar');
+const select = document.getElementById('screenSelect');
+const platform = document.getElementById('platform');
+
+SCREENS.forEach((s, i) => {
+  const opt = document.createElement('option');
+  opt.value = i; opt.textContent = `${s.id} — ${s.title}`;
+  select.appendChild(opt);
+});
+
+function setPlatform(p) {
+  phone.classList.toggle('android', p === 'android');
+  phone.classList.toggle('ios', p === 'ios');
+}
+
+function setTabs(screen) {
+  if (!screen.tabs) {
+    tabbar.classList.add('hidden');
+    root.style.height = 'calc(100% - 44px)';
+    if (platform.value === 'android') root.style.height = 'calc(100% - 32px)';
+  } else {
+    tabbar.classList.remove('hidden');
+    root.style.height = '';
+    [...tabbar.querySelectorAll('.tab')].forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === screen.tab);
+    });
+  }
+}
+
+function render() {
+  const screen = SCREENS[index];
+  select.value = String(index);
+  setPlatform(platform.value);
+  setTabs(screen);
+  root.innerHTML = screen.render();
+  document.title = `Vendora Demo — ${screen.id}`;
+  // expose for automation
+  window.__DEMO_SCREEN__ = screen.id;
+  window.__DEMO_PLATFORM__ = platform.value;
+}
+
+platform.onchange = render;
+select.onchange = () => { index = Number(select.value); render(); };
+document.getElementById('prev').onclick = () => { index = (index + SCREENS.length - 1) % SCREENS.length; render(); };
+document.getElementById('next').onclick = () => { index = (index + 1) % SCREENS.length; render(); };
+document.getElementById('listBtn').onclick = () => alert(SCREENS.map(s => s.id).join('\n'));
+
+function splash() {
+  return `<div class="splash">
+    <div class="brand-mark">🛍️</div>
+    <div class="title">Vendora</div>
+    <div style="opacity:.8;margin-top:8px">Your marketplace, curated</div>
+    <div style="position:absolute;bottom:48px;opacity:.7;font-size:12px">Shop from verified vendors</div>
+  </div>`;
+}
+function login() {
+  return `<div class="pad auth-hero">
+    <div style="width:56px;height:56px;border-radius:16px;background:var(--brand-soft);display:grid;place-items:center;font-size:24px;margin-bottom:16px">🛍️</div>
+    <div class="title" style="font-size:26px">Welcome back</div>
+    <div class="muted" style="margin-top:6px">Sign in to continue shopping</div>
+    <div class="field">✉  alex.morgan@email.com</div>
+    <div class="field">🔒  ••••••••</div>
+    <div style="text-align:right;margin-top:8px;color:var(--brand);font-size:13px;font-weight:600">Forgot password?</div>
+    <button class="btn">Sign In</button>
+    <div class="muted" style="text-align:center;margin:18px 0">or continue with</div>
+    <div class="row" style="gap:12px">
+      <button class="btn outline" style="margin:0">Google</button>
+      <button class="btn outline" style="margin:0">Apple</button>
+    </div>
+    <div class="muted" style="text-align:center;margin-top:20px">New here? <b style="color:var(--brand)">Create account</b></div>
+  </div>`;
+}
+function register() {
+  return `<div class="pad" style="padding-top:28px">
+    <div class="h2">Create account</div>
+    <div class="muted" style="margin-top:4px">Join Vendora marketplace</div>
+    <div class="field">First name</div>
+    <div class="field">Last name</div>
+    <div class="field">Email</div>
+    <div class="field">Phone</div>
+    <div class="field">Password</div>
+    <button class="btn">Create Account</button>
+  </div>`;
+}
+function otp() {
+  return `<div class="pad" style="padding-top:48px;text-align:center">
+    <div class="h2">Verify OTP</div>
+    <div class="muted" style="margin-top:8px">Enter the 6-digit code sent to your phone</div>
+    <div class="row" style="justify-content:center;margin:28px 0;gap:8px">
+      ${[1,2,3,4,5,6].map(n => `<div style="width:44px;height:52px;border:1.5px solid var(--border);border-radius:10px;display:grid;place-items:center;font-weight:800;background:#fff">${n < 4 ? n : ''}</div>`).join('')}
+    </div>
+    <button class="btn">Verify</button>
+    <div class="muted" style="margin-top:16px">Resend code in 0:28</div>
+  </div>`;
+}
+function forgot() {
+  return `<div class="pad" style="padding-top:48px">
+    <div class="h2">Reset password</div>
+    <div class="muted" style="margin:8px 0 16px">We'll email you a reset link</div>
+    <div class="field">Email address</div>
+    <button class="btn">Send Reset Link</button>
+  </div>`;
+}
+function home() {
+  return `<div class="scroll pad">
+    <div class="between" style="margin-bottom:14px">
+      <div><div class="muted">Good evening</div><div class="h3">Alex Morgan</div></div>
+      <div style="width:36px;height:36px;border-radius:18px;background:var(--brand-soft);display:grid;place-items:center">🔔</div>
+    </div>
+    <div class="searchbar">🔍 Search products, brands, vendors</div>
+    <div class="banner" style="margin-top:16px">
+      <div style="font-size:22px;font-weight:800">Summer Edit</div>
+      <div style="opacity:.85;margin-top:4px;font-size:13px">Up to 40% off seasonal essentials</div>
+      <div class="cta">Shop now →</div>
+    </div>
+    <div class="section-label">Categories</div>
+    <div class="row" style="overflow:hidden">
+      ${[['💻','Electronics'],['👕','Fashion'],['🏠','Home'],['⚽','Sports']].map(([i,n]) => `<div class="cat"><div class="bubble">${i}</div>${n}</div>`).join('')}
+    </div>
+    <div class="between" style="margin-top:18px"><div class="h3">Featured</div><div class="muted">See all</div></div>
+    <div class="grid2" style="margin-top:10px">
+      ${prod('Aura Headphones', '$189.99', '$249.99', '-24%')}
+      ${prod('Meridian Watch', '$299', '$349', '-14%')}
+    </div>
+  </div>`;
+}
+function prod(name, price, old, badge) {
+  return `<div class="card product-card">
+    <div class="img thumb" style="position:relative">${badge ? `<span class="badge" style="position:absolute;top:8px;left:8px">${badge}</span>` : ''}🎧</div>
+    <div class="meta">
+      <div style="font-size:13px;font-weight:700;line-height:1.3">${name}</div>
+      <div style="margin-top:6px"><span class="price">${price}</span><span class="old">${old || ''}</span></div>
+      <div class="muted" style="margin-top:4px">★ 4.8</div>
+    </div>
+  </div>`;
+}
+function categories() {
+  const cats = [['💻','Electronics','1,240'],['👕','Fashion','2,100'],['🏠','Home','890'],['⚽','Sports','670'],['✨','Beauty','540'],['🛒','Grocery','1,120'],['🧒','Kids','430'],['🚗','Automotive','290']];
+  return `<div class="pad">
+    <div class="h2" style="margin-bottom:14px">Categories</div>
+    <div class="grid2">
+      ${cats.map(([i,n,c]) => `<div class="card" style="padding:16px;text-align:center">
+        <div style="font-size:28px">${i}</div>
+        <div class="h3" style="margin-top:8px">${n}</div>
+        <div class="muted">${c} items</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+function search() {
+  return `<div class="pad">
+    <div class="searchbar">🔍 wireless headphones</div>
+    <div class="section-label">Recent</div>
+    ${['running shoes','linen shirt','desk lamp'].map(s => `<div class="menu-item">⏱ ${s}</div>`).join('')}
+    <div class="section-label">Suggestions</div>
+    ${['wireless headphones','smart watch','daypack'].map(s => `<div class="menu-item">🔍 ${s}</div>`).join('')}
+  </div>`;
+}
+function productList() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:12px"><div style="font-size:20px">←</div><div class="h3" style="margin-left:8px">Electronics</div></div>
+    <div class="row" style="gap:8px;overflow:hidden;margin-bottom:14px">
+      <div class="chip on">Popular</div><div class="chip">Latest</div><div class="chip">Price ↑</div><div class="chip">Rating</div>
+    </div>
+    <div class="grid2">
+      ${prod('Aura Headphones', '$189.99', '$249.99', '-24%')}
+      ${prod('Nova Camera', '$649', '$749', '-13%')}
+      ${prod('Meridian Watch', '$299', '$349', '-14%')}
+      ${prod('Desk Lamp', '$79', '', '')}
+    </div>
+  </div>`;
+}
+function productDetails() {
+  return `<div class="scroll">
+    <div class="img" style="height:280px;font-size:64px;position:relative">
+      <div style="position:absolute;top:16px;left:16px;background:#fff;width:36px;height:36px;border-radius:18px;display:grid;place-items:center">←</div>
+      <div style="position:absolute;top:16px;right:16px;background:#fff;width:36px;height:36px;border-radius:18px;display:grid;place-items:center">♡</div>
+      🎧
+    </div>
+    <div class="pad">
+      <div class="muted">Lumen Tech · Verified</div>
+      <div class="h2" style="margin-top:4px">Aura Wireless Headphones</div>
+      <div class="row" style="margin-top:8px"><span>★ 4.8</span><span class="muted">(1,240 reviews)</span></div>
+      <div style="margin-top:10px"><span class="price" style="font-size:22px">$189.99</span><span class="old">$249.99</span> <span class="badge">-24%</span></div>
+      <div class="section-label">Color</div>
+      <div class="row">${['Black','Ivory','Forest'].map((c,i)=>`<div class="chip ${i===0?'on':''}">${c}</div>`).join('')}</div>
+      <div class="muted" style="margin-top:14px;line-height:1.5">Immersive over-ear headphones with adaptive noise cancellation and 40-hour battery.</div>
+      <div class="row" style="margin-top:18px;gap:10px">
+        <button class="btn outline" style="margin:0;flex:1">Add to Cart</button>
+        <button class="btn accent" style="margin:0;flex:1">Buy Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+function vendorStore() {
+  return `<div>
+    <div class="img" style="height:140px;background:linear-gradient(135deg,#1F242C,#4A5260);color:#fff">Lumen Tech</div>
+    <div class="pad" style="margin-top:-28px">
+      <div class="card" style="padding:14px">
+        <div class="row"><div class="vendor"><div class="logo">LT</div></div>
+          <div><div class="h3">Lumen Tech</div><div class="muted">★ 4.7 · 540 products · Shenzhen</div></div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:14px">
+        ${prod('Aura Headphones', '$189.99', '$249.99', '-24%')}
+        ${prod('Meridian Watch', '$299', '$349', '-14%')}
+      </div>
+    </div>
+  </div>`;
+}
+function wishlist() {
+  return `<div class="pad">
+    <div class="h2">Wishlist</div>
+    <div class="card" style="margin-top:14px;padding:12px">
+      <div class="row">
+        <div class="img" style="width:72px;height:72px;border-radius:12px">🎧</div>
+        <div style="flex:1">
+          <div class="h3" style="font-size:14px">Aura Wireless Headphones</div>
+          <div class="price" style="margin-top:4px">$189.99</div>
+          <div class="row" style="margin-top:8px"><button class="btn" style="margin:0;height:34px;font-size:12px;width:auto;padding:0 12px">Add to Cart</button></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function cart() {
+  return `<div class="pad" style="padding-bottom:100px">
+    <div class="h2">Cart (2)</div>
+    <div class="card" style="margin-top:14px;padding:14px">
+      <div class="row" style="margin-bottom:10px;color:var(--brand);font-weight:700;font-size:13px">🛍️ Lumen Tech</div>
+      <div class="row">
+        <div class="img" style="width:64px;height:64px;border-radius:10px">🎧</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:13px">Aura Headphones · Black</div>
+          <div class="between" style="margin-top:8px"><span class="price">$189.99</span><div class="qty">− 1 +</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;padding:14px">
+      <div class="row" style="margin-bottom:10px;color:var(--brand);font-weight:700;font-size:13px">🛍️ Nordic Home</div>
+      <div class="row">
+        <div class="img" style="width:64px;height:64px;border-radius:10px">☕</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:13px">Ceramic Pour-Over Set</div>
+          <div class="between" style="margin-top:8px"><span class="price">$54.00</span><div class="qty">− 1 +</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:14px">Coupon code · WELCOME15</div>
+    <div class="card" style="margin-top:14px;padding:14px">
+      <div class="between"><span class="muted">Subtotal</span><b>$243.99</b></div>
+      <div class="between" style="margin-top:8px"><span class="muted">Shipping</span><b>$9.99</b></div>
+      <div class="between" style="margin-top:10px"><span class="h3">Total</span><span class="price" style="font-size:18px">$253.98</span></div>
+    </div>
+    <button class="btn">Checkout</button>
+  </div>`;
+}
+function checkout() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:16px"><div>←</div><div class="h2" style="margin-left:10px">Checkout</div></div>
+    <div class="section-label">Delivery address</div>
+    <div class="card" style="padding:14px;border:1.5px solid var(--brand)">
+      <div class="between"><b>Home</b><span class="status-pill">Default</span></div>
+      <div class="muted" style="margin-top:6px;line-height:1.4">Alex Morgan<br>482 Maple Avenue, Apt 4B<br>Brooklyn, NY 11201</div>
+    </div>
+    <div class="section-label">Shipping method</div>
+    ${[['Standard','5–7 days','$9.99',true],['Express','2–3 days','$19.99',false]].map(([n,d,p,on]) => `
+      <div class="card" style="padding:14px;margin-bottom:10px;${on?'border:1.5px solid var(--brand)':''}">
+        <div class="between"><b>${n}</b><b>${p}</b></div>
+        <div class="muted">${d}</div>
+      </div>`).join('')}
+    <button class="btn">Continue to Payment</button>
+  </div>`;
+}
+function payment() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:16px"><div>←</div><div class="h2" style="margin-left:10px">Payment</div></div>
+    ${[['💳','Card ·••• 4242',true],['👛','Vendora Wallet · $86.40',false],['🅿️','PayPal',false],['💵','Cash on Delivery',false]].map(([i,l,on]) => `
+      <div class="card" style="padding:14px;margin-bottom:10px;${on?'border:1.5px solid var(--brand)':''}">
+        <div class="row"><span style="font-size:20px">${i}</span><b>${l}</b></div>
+      </div>`).join('')}
+    <button class="btn">Place Order · $253.98</button>
+  </div>`;
+}
+function confirmation() {
+  return `<div class="pad" style="text-align:center">
+    <div class="success-circle">✓</div>
+    <div class="h2">Order placed!</div>
+    <div class="muted" style="margin-top:8px">Order <b>VD-10483</b> is confirmed.<br>We'll notify you as it ships.</div>
+    <button class="btn" style="margin-top:28px">View Order</button>
+    <button class="btn outline">Continue Shopping</button>
+  </div>`;
+}
+function orders() {
+  return `<div class="pad">
+    <div class="h2">Orders</div>
+    ${[['VD-10482','Shipped','$273.50'],['VD-10301','Delivered','$124.32'],['VD-10255','Completed','$157.67']].map(([n,s,t]) => `
+      <div class="card" style="padding:14px;margin-top:12px">
+        <div class="between"><b>${n}</b><span class="status-pill">${s}</span></div>
+        <div class="row" style="margin:12px 0;gap:6px">
+          <div class="img" style="width:44px;height:44px;border-radius:8px">🎧</div>
+          <div class="img" style="width:44px;height:44px;border-radius:8px">☕</div>
+        </div>
+        <div class="between"><span class="muted">2 items</span><b>${t}</b></div>
+      </div>`).join('')}
+  </div>`;
+}
+function orderDetails() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:14px"><div>←</div><div class="h2" style="margin-left:10px">VD-10482</div></div>
+    <div class="between"><span class="status-pill">Shipped</span><span class="muted">Jul 20, 2026</span></div>
+    <div class="card" style="padding:14px;margin-top:14px">
+      <div class="row"><div class="img" style="width:56px;height:56px;border-radius:10px">🎧</div>
+        <div><b>Aura Headphones</b><div class="muted">Black · Qty 1</div><div class="price">$189.99</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:12px">
+      <div class="between muted"><span>Subtotal</span><span>$243.99</span></div>
+      <div class="between muted" style="margin-top:6px"><span>Shipping</span><span>$9.99</span></div>
+      <div class="between muted" style="margin-top:6px"><span>Tax</span><span>$19.52</span></div>
+      <div class="between" style="margin-top:10px"><b>Total</b><b class="price">$273.50</b></div>
+    </div>
+    <button class="btn outline">Track Shipment</button>
+  </div>`;
+}
+function tracking() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:14px"><div>←</div><div class="h2" style="margin-left:10px">Track Order</div></div>
+    <div class="card" style="padding:14px;margin-bottom:18px">
+      <div class="muted">Tracking number</div>
+      <b>1Z999AA10123456784</b>
+    </div>
+    ${[['Order placed','Jul 20 · 10:00',true],['Confirmed','Jul 20 · 11:30',true],['Processing','Jul 21 · 09:00',true],['Shipped — Philadelphia','Jul 22 · 14:00',true],['Out for delivery','Arriving today',false],['Delivered','',false]].map(([t,d,on]) => `
+      <div class="timeline-item">
+        <div class="dot ${on?'':'off'}"></div>
+        <div><b>${t}</b><div class="muted">${d}</div></div>
+      </div>`).join('')}
+  </div>`;
+}
+function profile() {
+  return `<div class="pad">
+    <div class="h2">Account</div>
+    <div class="card" style="padding:16px;margin-top:14px">
+      <div class="row"><div class="avatar">AM</div>
+        <div><div class="h3">Alex Morgan</div><div class="muted">alex.morgan@email.com</div></div>
+      </div>
+    </div>
+    ${['📍 Addresses','💼 Wallet','♡ Wishlist','🔔 Notifications','⚙️ Settings'].map(i => `<div class="menu-item"><span style="flex:1">${i}</span>›</div>`).join('')}
+    <div class="menu-item" style="color:#DC2626;border:0;margin-top:8px">Sign Out</div>
+  </div>`;
+}
+function addresses() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:14px"><div>←</div><div class="h2" style="margin-left:10px">Addresses</div></div>
+    <div class="card" style="padding:14px;border:1.5px solid var(--brand)">
+      <div class="between"><b>Home</b><span class="status-pill">Default</span></div>
+      <div class="muted" style="margin-top:8px;line-height:1.45">482 Maple Avenue, Apt 4B<br>Brooklyn, NY 11201</div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:12px">
+      <div><b>Office</b></div>
+      <div class="muted" style="margin-top:8px;line-height:1.45">1200 Broadway, Floor 18<br>New York, NY 10001</div>
+    </div>
+    <button class="btn outline">Add Address</button>
+  </div>`;
+}
+function wallet() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:14px"><div>←</div><div class="h2" style="margin-left:10px">Wallet</div></div>
+    <div class="wallet-card">
+      <div style="opacity:.8;font-size:13px">Available balance</div>
+      <div style="font-size:36px;font-weight:800;margin-top:6px">$86.40</div>
+      <div style="margin-top:12px;opacity:.85">★ 1,240 reward points</div>
+    </div>
+    <div class="section-label">Transactions</div>
+    ${[['Refund — Training Shorts','+$42.00','credit'],['Payment — VD-10301','-$124.32','debit'],['Wallet top-up','+$50.00','credit']].map(([d,a,t]) => `
+      <div class="between" style="padding:12px 0;border-bottom:1px solid var(--border)">
+        <div><b style="font-size:13px">${d}</b><div class="muted">${t}</div></div>
+        <b style="color:${a.startsWith('+')?'var(--success)':'var(--text)'}">${a}</b>
+      </div>`).join('')}
+  </div>`;
+}
+function notifications() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:14px"><div>←</div><div class="h2" style="margin-left:10px">Notifications</div></div>
+    <div class="section-label">Jul 22, 2026</div>
+    <div class="card" style="padding:14px;border-left:3px solid var(--accent)">
+      <b>Your order is on the way</b>
+      <div class="muted" style="margin-top:4px">VD-10482 has shipped. Track live updates in the app.</div>
+    </div>
+    <div class="section-label">Jul 21, 2026</div>
+    <div class="card" style="padding:14px">
+      <b>Summer Edit is live</b>
+      <div class="muted" style="margin-top:4px">Up to 40% off seasonal picks from verified vendors.</div>
+    </div>
+  </div>`;
+}
+function settings() {
+  return `<div class="pad">
+    <div class="row" style="margin-bottom:14px"><div>←</div><div class="h2" style="margin-left:10px">Settings</div></div>
+    ${[['Appearance','Light'],['Language','English'],['Currency','USD'],['Push notifications','On'],['App version','1.0.0']].map(([l,v]) => `
+      <div class="between menu-item"><span>${l}</span><span class="muted">${v}</span></div>`).join('')}
+  </div>`;
+}
+
+render();
+window.SCREENS = SCREENS;
+window.goScreen = (i) => { index = i; render(); };
+window.setDemoPlatform = (p) => { platform.value = p; render(); };
+</script>
+</body>
+</html>
